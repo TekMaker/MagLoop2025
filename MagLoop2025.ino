@@ -1,5 +1,5 @@
 /*
-   -- MagLoop Controller4Cloud --
+   -- MagLoop Controller5Wifi --
    
    To compile this code using RemoteXY library 4.1.4 or later version 
    download by link http://remotexy.com/en/library/
@@ -22,14 +22,14 @@
 //////////////////////////////////////////////
 
 // you can enable debug logging to Serial at 115200
-//#define REMOTEXY__DEBUGLOG    
+//#define REMOTEXY__DEBUGLOG
 
-// RemoteXY select connection mode and include library 
+// RemoteXY select connection mode and include library
 #define REMOTEXY_MODE__WIFI_POINT
 
 #include <WiFi.h>
 
-// RemoteXY connection settings 
+// RemoteXY connection settings
 #define REMOTEXY_WIFI_SSID "RemoteXY"
 #define REMOTEXY_WIFI_PASSWORD "12345678"
 #define REMOTEXY_SERVER_PORT 6377
@@ -38,41 +38,43 @@
 
 #include <RemoteXY.h>
 
-// RemoteXY GUI configuration  
-#pragma pack(push, 1)  
-uint8_t RemoteXY_CONF[] =   // 209 bytes
-  { 255,4,0,5,0,202,0,19,0,0,0,82,101,109,111,116,101,88,89,0,
-  31,1,126,200,1,1,11,0,1,6,126,24,24,0,1,31,68,101,99,114,
-  101,97,115,101,0,129,6,6,113,12,64,6,77,97,103,76,111,111,112,32,
-  67,111,110,116,114,111,108,108,101,114,0,129,20,182,93,12,64,6,70,105,
-  110,101,32,65,100,106,117,115,116,109,101,110,116,0,1,96,126,24,24,0,
-  12,31,73,110,99,114,101,97,115,101,0,129,42,110,47,12,64,6,80,111,
-  115,105,116,105,111,110,0,129,16,20,89,12,64,6,98,121,32,84,101,107,
-  109,97,107,101,114,85,75,0,1,28,152,24,24,0,2,31,45,45,0,1,
-  70,152,24,24,0,4,31,43,43,0,70,56,72,18,18,16,26,37,0,72,
-  22,38,86,86,20,166,140,1,6,0,0,0,0,0,128,132,67,0,0,0,
-  0,67,50,130,26,15,86,16,6 };
-  
-// this structure defines all the variables and events of your control interface 
+// RemoteXY GUI configuration
+#pragma pack(push, 1)
+uint8_t RemoteXY_CONF[] =  // 218 bytes
+  { 255, 6, 0, 4, 0, 211, 0, 19, 0, 0, 0, 77, 97, 103, 108, 111, 111, 112, 0, 31,
+    1, 126, 200, 1, 1, 13, 0, 72, 22, 38, 86, 86, 12, 166, 140, 1, 6, 0, 0, 0,
+    0, 0, 0, 200, 66, 0, 0, 0, 0, 1, 36, 155, 24, 24, 0, 1, 26, 45, 0, 129,
+    6, 6, 113, 12, 64, 6, 77, 97, 103, 76, 111, 111, 112, 32, 67, 111, 110, 116, 114, 111,
+    108, 108, 101, 114, 0, 129, 20, 182, 93, 12, 64, 6, 70, 105, 110, 101, 32, 65, 100, 106,
+    117, 115, 116, 109, 101, 110, 116, 0, 1, 65, 155, 24, 24, 0, 12, 31, 43, 0, 129, 42,
+    110, 47, 12, 64, 6, 80, 111, 115, 105, 116, 105, 111, 110, 0, 129, 16, 20, 89, 12, 64,
+    6, 98, 121, 32, 84, 101, 107, 109, 97, 107, 101, 114, 85, 75, 0, 1, 22, 129, 24, 24,
+    0, 2, 26, 45, 45, 0, 1, 81, 128, 24, 24, 0, 4, 31, 43, 43, 0, 70, 56, 72,
+    18, 18, 16, 26, 37, 0, 1, 4, 155, 24, 24, 0, 94, 25, 45, 45, 45, 0, 1, 97,
+    155, 24, 24, 0, 11, 31, 43, 43, 43, 0, 67, 51, 134, 26, 14, 86, 30, 6 };
+
+// this structure defines all the variables and events of your control interface
 struct {
 
-    // input variables
-  uint8_t button_left; // =1 if button pressed, else =0, from 0 to 1
-  uint8_t button_right; // =1 if button pressed, else =0, from 0 to 1
-  uint8_t button_left2; // =1 if button pressed, else =0, from 0 to 1
-  uint8_t button_right2; // =1 if button pressed, else =0, from 0 to 1
+  // input variables
+  uint8_t button_left;    // =1 if button pressed, else =0, from 0 to 1
+  uint8_t button_right;   // =1 if button pressed, else =0, from 0 to 1
+  uint8_t button_left2;   // =1 if button pressed, else =0, from 0 to 1
+  uint8_t button_right2;  // =1 if button pressed, else =0, from 0 to 1
+  uint8_t button_left3;   // =1 if button pressed, else =0, from 0 to 1
+  uint8_t button_right3;  // =1 if button pressed, else =0, from 0 to 1
 
-    // output variables
-  uint8_t led_1; // from 0 to 1
-  int16_t circularbar_1; // from 0 to 265
-  int16_t value_01; // -32768 .. +32767
+  // output variables
+  int8_t circularbar_1;  // from 0 to 100
+  uint8_t led_1;         // from 0 to 1
+  int16_t value_01;      // -32768 .. +32767
 
-    // other variable
+  // other variable
   uint8_t connect_flag;  // =1 if wire connected, else =0
 
-} RemoteXY;   
+} RemoteXY;
 #pragma pack(pop)
- 
+
 /////////////////////////////////////////////
 //           END RemoteXY include          //
 /////////////////////////////////////////////
@@ -91,7 +93,14 @@ struct {
 #define pinA 18
 #define pinB 19
 #define pinSW 20
-#define ledPin 2
+
+#include <Adafruit_NeoPixel.h>
+constexpr uint8_t LED_PIN = 8;
+constexpr uint8_t NUM_LEDS = 1;
+Adafruit_NeoPixel rgbLed(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+struct RGB {
+  uint8_t r, g, b;
+};
 
 // NEMA 17 motor
 #define MotorA 7
@@ -100,17 +109,16 @@ struct {
 #define MotorD 4
 
 // set the speed at 60 rpm:
-int8_t motorSpeed = 60;
-const int stepsPerRevolution = 200;  // change this to fit the number of steps per revolution for your motor
+int8_t motorSpeed = 30;
+const int stepsPerRevolution = 498;  // change this to fit the number of steps per revolution for your motor
 
 // initialize the stepper library on pins 8 through 11:
 Stepper myStepper(stepsPerRevolution, MotorA, MotorB, MotorC, MotorD);
 
 // position monitoring
-int16_t currentPos = 0;
-int16_t requiredPos = 0;
+int currentPos = 0;
+int requiredPos = 0;
 int16_t bounceMsec = 150;
-uint16_t limit = 50;
 uint32_t msec = 0;
 
 
@@ -124,13 +132,19 @@ int stepSize = 1;
 int countsPerHalfRev = 520;  // was 512 number of steps for full revolution
 
 
+// led
+uint8_t r = 255;
+uint8_t g = 0;
+uint8_t b = 255;
+
+
 void setup() {
 
   RemoteXY_Init();
 
   // initialize the serial port:
   Serial.begin(9600);
-  pinMode(ledPin, OUTPUT);
+
 
   // setup digital encoder
   pinMode(pinSW, INPUT_PULLUP);  // saves need for external pullup resistors
@@ -151,42 +165,66 @@ void loop() {
 
   /// get button values
   if (RemoteXY.button_left == 1) {
-    requiredPos -= 1;
+    stepSize = -1;
+    requiredPos += stepSize;
     RemoteXY_delay(bounceMsec);
   }
   if (RemoteXY.button_right == 1) {
-    requiredPos += 1;
+    stepSize = 1;
+    requiredPos += stepSize;
     RemoteXY_delay(bounceMsec);
   }
   if (RemoteXY.button_left2 == 1) {
-    requiredPos -= 10;
+    stepSize = -10;
+    requiredPos += stepSize;
     RemoteXY_delay(bounceMsec);
   }
   if (RemoteXY.button_right2 == 1) {
-    requiredPos += 10;
+    stepSize = 10;
+    requiredPos += stepSize;
+    RemoteXY_delay(bounceMsec);
+  }
+  if (RemoteXY.button_left3 == 1) {
+    stepSize = -25;
+    requiredPos += stepSize;
+    RemoteXY_delay(bounceMsec);
+  }
+  if (RemoteXY.button_right3 == 1) {
+    stepSize = 25;
+    requiredPos += stepSize;
     RemoteXY_delay(bounceMsec);
   }
 
   // limit currentPos to acceptable range
-  if (requiredPos < 0) requiredPos = 0;
-  if (requiredPos > countsPerHalfRev) requiredPos = countsPerHalfRev;
+  if (requiredPos < 0) {
+    requiredPos = 0;
+    currentPos = 0;
+  }
+  if (requiredPos > countsPerHalfRev) {
+    requiredPos = countsPerHalfRev;
+    currentPos = countsPerHalfRev;
+  }
 
 
   // getEncoderPosition();
   // if (currentPos >= countsPerHalfRev) currentPos = countsPerHalfRev;
   // if (currentPos <= 0) currentPos = 0;
 
+
   if (currentPos < requiredPos) {
     clockwise();
-    currentPos++;
+    currentPos += stepSize;
   }
   if (currentPos > requiredPos) {
     anticlockwise();
-    currentPos--;
+    currentPos += stepSize;
   }
+
 
   RemoteXY.value_01 = currentPos;
   Serial.print(RemoteXY.connect_flag);
+  Serial.print(" ");
+  Serial.print(stepSize);
   Serial.print(" ");
   Serial.print(requiredPos);
   Serial.print(" ");
@@ -195,10 +233,7 @@ void loop() {
   RemoteXY.circularbar_1 = (currentPos * 100) / countsPerHalfRev;  // need to adjust
 
   if (RemoteXY.connect_flag == 0) {
-    digitalWrite(ledPin, HIGH);
-    delay(100);
-    digitalWrite(ledPin, LOW);
-    delay(100);
+    blinkLED(127, 0, 127);
   }
   delay(50);
 }
@@ -229,17 +264,23 @@ void getEncoderPosition() {
 // drive that motor brrrrrmmm!
 void clockwise() {
   myStepper.step(stepSize);
-  digitalWrite(ledPin, HIGH);
-  delay(motorSpeed);
-  digitalWrite(ledPin, LOW);
+  blinkLED(0, 255, 0);
+  // delay(motorSpeed);
 }
 void anticlockwise() {
-  myStepper.step(-stepSize);
-  digitalWrite(ledPin, HIGH);
-  delay(motorSpeed);
-  digitalWrite(ledPin, LOW);
+  myStepper.step(stepSize);
+  blinkLED(255, 0, 0);
+  // delay(motorSpeed);
 }
 
+void blinkLED(uint8_t r, uint8_t g, uint8_t b) {
+  rgbLed.setPixelColor(0, rgbLed.Color(r, g, b));
+  rgbLed.show();
+  RemoteXY_delay(100);
+  rgbLed.setPixelColor(0, rgbLed.Color(0, 0, 0));
+  rgbLed.show();
+  RemoteXY_delay(100);
+}
 
 // run the motor from end to end and back. It is a stepper so it will not harm it and no limit switches are needed
 // if it does not do 180 degrees then the value of countsPerHalfRev is wrong, refer to documentation for your specific motor
